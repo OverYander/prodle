@@ -35,7 +35,7 @@ function PlayerSearch({ players = [], guessedNames = [], onGuess, disabled = fal
   }
 
   return (
-    <div className="relative w-[40vw]">
+    <div className="relative w-[40vw] max-md:w-[90vw]">
       <input
         type="text"
         value={query}

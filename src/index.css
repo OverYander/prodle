@@ -325,26 +325,52 @@
     }
 
     /* Guess grid: boxes share the full screen width instead of fixed 5vw squares */
+    /* Guess grid: 90% of the screen. Agents, numbers and earnings get fixed widths;
+       name and team share whatever is left. */
     .guess-grid {
-        width: 100%;
-        gap: 3px;
-        padding: 2px 4px;
+        width: 90vw;
+        gap: 2px;
+        padding: 2px 0;
     }
 
     .guess-grid .stat,
     .guess-grid .stat-label {
-        flex: 1 1 0;
+        flex: 0 0 auto;
         min-width: 0;
-        width: auto;
     }
 
     .guess-grid .stat {
         aspect-ratio: auto;
         min-height: 3rem;
-        padding: 2px;
+        padding: 1px;
     }
+
+    .guess-grid .col-name,
+    .guess-grid .col-team {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    .guess-grid .col-agent { width: 2.25rem; }
+    .guess-grid .col-earn  { width: 2.4rem; }
+    .guess-grid .col-num   { width: 1.85rem; }
 
     .guess-grid .agent-logo {
         width: 100%;
+    }
+
+    /* Earnings, K/D, Assists/Rd and ACS: the number stays on one line across the box */
+    .guess-grid .stat.col-earn .stat-text,
+    .guess-grid .stat.col-num .stat-text {
+        white-space: nowrap;
+        overflow-wrap: normal;
+    }
+
+    .guess-grid .stat.col-earn .stat-text { font-size: 0.6rem; }
+    .guess-grid .stat.col-num .stat-text  { font-size: 0.65rem; }
+
+    /* Up arrow (answer is higher) goes above the number, down arrow below it */
+    .guess-grid .stat-arrow.up {
+        order: -1;
     }
 }

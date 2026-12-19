@@ -12,12 +12,14 @@ const statusColor = {
 
 const arrow = { up: '▲', down: '▼' }
 
-function Cell({ result, className = '', children }) {
+// col: which column the box is in (name, team, earn, agent, num); mobile CSS sizes each column.
+// The arrow has a class per direction so mobile can put ▲ above the number and ▼ below it.
+function Cell({ result, col = '', className = '', children }) {
   return (
-    <div className={`stat center flex-col border-2 border-dullblue-base text-center p-1 ${statusColor[result?.status] ?? ''} ${className}`}>
+    <div className={`stat col-${col} center flex-col border-2 border-dullblue-base text-center p-1 ${statusColor[result?.status] ?? ''} ${className}`}>
       <div className="stat-text center flex-col">
         {children}
-        {result?.direction && <span>{arrow[result.direction]}</span>}
+        {result?.direction && <span className={`stat-arrow ${result.direction}`}>{arrow[result.direction]}</span>}
       </div>
     </div>
   )
@@ -27,20 +29,20 @@ function GuessRow({ name='', team='', winnings='', most_played_agents=[], avg_kd
   return (
     <>
         <div className="guess-body row-container guess-grid gap-[0.5em] p-1">
-            <Cell result={results.name}>{name}</Cell>
-            <Cell result={results.team}>{team ?? 'Free agent'}</Cell>
-            <Cell result={results.winnings}>{winnings ?? '$0'}</Cell>
+            <Cell col="name" result={results.name}>{name}</Cell>
+            <Cell col="team" result={results.team}>{team ?? 'Free agent'}</Cell>
+            <Cell col="earn" result={results.winnings}>{winnings ?? '$0'}</Cell>
             {/* One box per agent, most played on the left; each is colored by its own slot. */}
             {most_played_agents.map((agent, i) => (
-                <Cell key={agent} result={results.most_played_agents?.[i]}>
+                <Cell key={agent} col="agent" result={results.most_played_agents?.[i]}>
                     <div className="agent-logo center" title={agent}>
                         {agentImage(agent) ? <img src={agentImage(agent)} alt={agent}/> : agent}
                     </div>
                 </Cell>
             ))}
-            <Cell result={results.avg_kda}>{avg_kda}</Cell>
-            <Cell result={results.assists_per_round}>{assists_per_round}</Cell>
-            <Cell result={results.acs}>{acs}</Cell>
+            <Cell col="num" result={results.avg_kda}>{avg_kda}</Cell>
+            <Cell col="num" result={results.assists_per_round}>{assists_per_round}</Cell>
+            <Cell col="num" result={results.acs}>{acs}</Cell>
         </div>
     </>
   )

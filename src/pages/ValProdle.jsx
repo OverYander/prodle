@@ -85,9 +85,9 @@ function ValProdleGame({ slug, date, regionCodes, pool, dailyAnswer }) {
   return (
     <>
         <MainLayout orientation="vertical">
-            <div className="col-container items-center w-full h-full overflow-y-auto pt-[8vh] gap-[1.5em]">
+            <div className="col-container items-center w-full h-full overflow-y-auto pt-[8vh] gap-[1.5em] max-md:px-0">
                 <h1 className="font-val text-4xl">ValProdle</h1>
-                <p className="opacity-80">
+                <p className="opacity-80 w-[75vw] text-center">
                   {isDaily ? 'Daily' : 'Practice'}: guess the {regionCodes.join(' / ')} pro player
                   {' · '}
                   <Link to="/valorant/setup" className="underline">change regions</Link>

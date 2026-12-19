@@ -13,7 +13,7 @@ function SettingSubmission({ selectedRegions = [] }) {
 
   return (
     <>
-      <div className="col-container items-center h-[90vh] pt-[15vh] justify-between">
+      <div className="col-container setting-submission items-center h-[90vh] pt-[15vh] justify-between">
         <button
           type="button"
           onClick={() => navigate('/valorant/global')}

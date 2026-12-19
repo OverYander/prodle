@@ -117,7 +117,7 @@ function ValProdleGame({ slug, date, regionCodes, pool, dailyAnswer }) {
                     )}
 
                     {guesses.length > 0 && (
-                      <div className="flex flex-col items-center">
+                      <div className="flex flex-col items-center max-md:w-full">
                         <GuessInformationLabels/>
                         {guesses.map(g => (
                           <GuessRow key={g.name} {...g} results={compareGuess(g, answer)}/>

@@ -27,8 +27,8 @@ function ValGameSettings() {
 
   return (
     <>
-        <MainLayout orientation="horizontal">
-            <div className="row-container w-[80vw] h-[90vh] pt-[15vh]">
+        <MainLayout orientation="horizontal" className="max-md:flex-col max-md:overflow-y-auto">
+            <div className="row-container region-banners w-[80vw] h-[90vh] pt-[15vh]">
                 <RegionBanners image={AmerBanner} region="amer" checked={checkedRegions.amer} onChange={toggleCheck('amer')}/>
                 <RegionBanners image={EMEABanner} region="emea" checked={checkedRegions.emea} onChange={toggleCheck('emea')}/>
                 <RegionBanners image={PacBanner} region="pac" checked={checkedRegions.pac} onChange={toggleCheck('pac')}/>

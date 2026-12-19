@@ -244,9 +244,30 @@
 
     .stat-label {
         width: 5vw;
-        
-        font-size: 0.75em;
+
         border-bottom: 2px solid oklch(0.914 0.025 263.34);
+    }
+
+    /* Boxes are size containers so their text scales with the box's own width (cqi = 1% of it).
+       14cqi fits the longest single words (~11 letters, e.g. "crownfisher") on one line;
+       the 0.5rem floor keeps tiny boxes readable, and long words wrap instead of spilling out. */
+    .stat,
+    .stat-label {
+        container-type: inline-size;
+    }
+
+    .stat-text {
+        width: 100%;
+        font-size: max(0.5rem, 14cqi);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-label-text {
+        font-size: max(0.45rem, 13cqi);
+        line-height: 1.15;
+        text-align: center;
+        overflow-wrap: anywhere;
     }
 
     .agent-logo {
@@ -260,5 +281,70 @@
         color: oklch(0.225 0.038 257.16);
         text-decoration: none;
         padding: 0 20px 0 20px;
+    }
+}
+
+/* Mobile (outside the layer so it beats Tailwind utilities) */
+@media (max-width: 767px) {
+    /* Region select: banners become wide horizontal strips stacked down the page */
+    .region-banners {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 0.75em;
+        padding: 12vh 1em 0 1em;
+    }
+
+    .region-banners .banner {
+        height: 5.5rem;
+        flex-shrink: 0;
+    }
+
+    .region-banners .banner-text {
+        flex-direction: row;
+        gap: 1em;
+    }
+
+    .region-banners .region-logo {
+        width: auto;
+        height: 3.5rem;
+    }
+
+    /* "All regions" logo sits under the banners, above the submit button */
+    .setting-submission {
+        width: 100%;
+        height: auto;
+        justify-content: flex-start;
+        gap: 0.5em;
+        padding: 1em 1em 2em 1em;
+    }
+
+    .setting-submission .global-logo {
+        width: 40vw;
+        max-width: 10rem;
+    }
+
+    /* Guess grid: boxes share the full screen width instead of fixed 5vw squares */
+    .guess-grid {
+        width: 100%;
+        gap: 3px;
+        padding: 2px 4px;
+    }
+
+    .guess-grid .stat,
+    .guess-grid .stat-label {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+    }
+
+    .guess-grid .stat {
+        aspect-ratio: auto;
+        min-height: 3rem;
+        padding: 2px;
+    }
+
+    .guess-grid .agent-logo {
+        width: 100%;
     }
 }

@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom'
 import GameSelectPage from './pages/GameSelect'
 import ValGameSettings from './pages/ValSetup'
 import ValProdle from './pages/ValProdle'
@@ -18,10 +19,23 @@ function WithProfileButton() {
   )
 }
 
+// Tab title: "Prodle" on the game select screen, "<Game> Prodle" once a game is picked.
+const GAME_TITLES = { valorant: 'Valorant Prodle' }
+
+function TabTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const game = pathname.split('/')[1]
+    document.title = GAME_TITLES[game] ?? 'Prodle'
+  }, [pathname])
+  return null
+}
+
 function App() {
 
   return (
     <BrowserRouter>
+      <TabTitle />
       <Routes>
         <Route path="/" element={<GameSelectPage />} />
         <Route element={<WithProfileButton />}>
